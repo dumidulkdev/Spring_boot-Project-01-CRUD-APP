@@ -10,6 +10,7 @@ import com.example.demo.repositories.UserRepo;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -46,7 +47,15 @@ public class UserController {
         return userRepo.save(user);
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteUser(@PathVariable Long id){
+        if (!userRepo.existsById(id)) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found");
+        }
+        userRepo.deleteById(id);
 
+        return ResponseEntity.status(HttpStatus.OK).body("user deleted");
+    }
 
 
     
