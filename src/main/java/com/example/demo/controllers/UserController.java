@@ -1,13 +1,21 @@
 package com.example.demo.controllers;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.example.demo.models.User;
 import com.example.demo.repositories.UserRepo;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 
 @RestController
@@ -25,6 +33,22 @@ public class UserController {
     public List<User> getUsers() {
         return userRepo.findAll();
     }
+
+    //Get a specific user when provide the id
+    @GetMapping("/{id}")
+    public User getUser(@PathVariable Long id){
+        return userRepo.findById(id).orElseThrow(() ->new ResponseStatusException(HttpStatus.NOT_FOUND,"user not found with this id "+ id));
+    }
+
+    //Create new user
+    @PostMapping
+    public User createUser(@RequestBody User user) {        
+        return userRepo.save(user);
+    }
+
+
+
+
     
 
 
