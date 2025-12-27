@@ -1,5 +1,19 @@
 version: '3.9'
 services:
+
+  spring_boot_java:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: spring_java
+    ports:
+      - 8080:8080
+    depends_on:
+      - java_db_postgres
+    environment:
+      - POSTGRES_URl=jdbc:postgresql://java_db_postgres:5432/postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_USERNAME=postgres
   java_db_postgres:
     container_name: java_db
     image: postgres:12
